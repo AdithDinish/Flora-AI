@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#059669">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>FloraGuide AI - Your Smart Gardening Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            overscroll-behavior: none;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .safe-area-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Better touch targets */
+        @media (max-width: 768px) {
+            button, a, input {
+                min-height: 44px;
+            }
+        }
+        
+        /* Fluid Button Animations */
+        @keyframes btn-press {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes btn-ripple {
+            0% { transform: scale(0); opacity: 0.2; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+        
+        @keyframes btn-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+        
+        /* Base button transition styles */
+        .btn-fluid {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-fluid:active {
+            animation: btn-press 0.2s ease-out;
+        }
+        
+        .btn-fluid::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.4);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1) translate(-50%, -50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .btn-fluid:active::after {
+            animation: btn-ripple 0.6s ease-out;
+        }
+        
+        /* Primary button hover glow */
+        .btn-primary-fluid {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+        }
+        
+        .btn-primary-fluid:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        
+        .btn-primary-fluid:active {
+            transform: translateY(0) scale(0.99);
+        }
+        
+        /* Icon button bounce */
+        .btn-icon-fluid {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-icon-fluid:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-icon-fluid:active {
+            transform: scale(0.95);
+        }
+        
+        /* Card tap effect */
+        .card-fluid {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-fluid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-fluid:active {
+            transform: translateY(0) scale(0.99);
+        }
+        
+        /* Toggle switch animation */
+        .toggle-fluid {
+            transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .toggle-fluid > div {
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        /* Nav button subtle bounce */
+        .nav-btn-fluid {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-btn-fluid:active {
+            transform: scale(0.95);
+        }
+        
+        /* FAB (Floating Action Button) animation */
+        .fab-fluid {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fab-fluid:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+        }
+        
+        .fab-fluid:active {
+            transform: scale(0.98);
+        }
+        
+        /* Send button pulse on hover */
+        .send-btn-fluid {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .send-btn-fluid:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        
+        .send-btn-fluid:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+        
+        /* Settings item hover */
+        .settings-item-fluid {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .settings-item-fluid:active {
+            background-color: rgba(16, 185, 129, 0.05);
+            transform: scale(0.99);
+        }
+        
+        /* Quick question button */
+        .quick-q-fluid {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .quick-q-fluid:hover {
+            border-color: #10b981;
+            background-color: rgba(16, 185, 129, 0.02);
+        }
+        
+        .quick-q-fluid:active {
+            transform: scale(0.98);
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

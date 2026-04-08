@@ -1,0 +1,7 @@
+{
+  "name": "FloraGuide AI",
+  "description": "Your intelligent gardening companion. Identify plants instantly and get expert care advice with the power of Gemini AI.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
